@@ -128,7 +128,7 @@ export default function Footer({ onOpenEnquiry, onOpenTour }: FooterProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>
             © {new Date().getFullYear()} {INSTITUTE_INFO.fullName} ({INSTITUTE_INFO.shortName}).
-            Prototype Redesign.
+            All Rights Reserved.
           </p>
           <p className="text-slate-500">
             Approved by AICTE · Affiliated to BPUT, Odisha · JEE Code: {INSTITUTE_INFO.jeeCode}

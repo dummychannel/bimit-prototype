@@ -96,12 +96,12 @@ export default function EnquiryModal({
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h4 className="text-xl font-extrabold text-slate-900">
-                Enquiry Recorded (Prototype Demo)
+                Enquiry Submitted
               </h4>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Thank you, <strong>{name || "Applicant"}</strong>. Your interest in{" "}
-                <strong>{program}</strong> ({exam}) has been captured in this prototype. For
-                direct campus counseling, call{" "}
+                <strong>{program}</strong> ({exam}) has been noted. For direct campus
+                counseling, call{" "}
                 <strong className="text-blue-700">{INSTITUTE_INFO.phone}</strong>.
               </p>
               <button

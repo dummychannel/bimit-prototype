@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
 import { MotionConfig } from "framer-motion";
+import { Award, Building2, CheckCircle2, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import WorldTabsStats from "@/components/WorldTabsStats";
@@ -18,17 +19,13 @@ import Footer from "@/components/Footer";
 import EnquiryModal from "@/components/EnquiryModal";
 import CampusTourModal from "@/components/CampusTourModal";
 import FloatingActions from "@/components/FloatingActions";
-import { ScrollProgressBar, VelocityMarquee } from "@/components/ScrollReveal";
+import { ScrollProgressBar, ScrollReveal } from "@/components/ScrollReveal";
 
-const MARQUEE_VALUES = [
-  "Head",
-  "Heart",
-  "Hand",
-  "Est. 1995",
-  "AICTE Approved",
-  "BPUT Affiliated",
-  "Education for Life",
-  "OJEE Code: BIM",
+const TRUST_STRIP = [
+  { label: "AICTE Approved", sub: "All India Council for Technical Education", Icon: ShieldCheck },
+  { label: "BPUT Affiliated", sub: "Biju Patnaik University of Technology", Icon: Award },
+  { label: "OJEE Code: BIM", sub: "State & National Entrance Counseling", Icon: CheckCircle2 },
+  { label: "Est. 1995 · 30+ Yrs", sub: "Mancheswar Industrial Estate, BBSR", Icon: Building2 },
 ];
 
 export default function HomePage() {
@@ -68,14 +65,31 @@ export default function HomePage() {
           <CareerPathExplorer onOpenEnquiry={handleOpenEnquiry} />
           <CurriculumRoadmap onOpenEnquiry={handleOpenEnquiry} />
           <section
-            aria-label="BIMIT values"
-            className="relative bg-gradient-to-r from-[#132f6b] via-[#1d4ed8] to-[#132f6b] py-3.5 sm:py-4 border-y border-blue-800/70"
+            aria-label="Institutional recognitions"
+            className="bg-[#eff5ff] border-y border-blue-200/80 py-6 sm:py-7"
           >
-            <VelocityMarquee
-              items={MARQUEE_VALUES}
-              baseVelocity={-1.8}
-              className="font-display font-bold uppercase tracking-[0.14em] text-xs sm:text-sm lg:text-base text-sky-50"
-            />
+            <ScrollReveal>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                {TRUST_STRIP.map(({ label, sub, Icon }) => (
+                  <div
+                    key={label}
+                    className="flex items-center gap-3 rounded-2xl bg-white border border-blue-200/70 px-4 py-3.5 shadow-xs"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
+                        {label}
+                      </div>
+                      <div className="text-[11px] text-slate-500 truncate">
+                        {sub}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
           </section>
           <WhyBimitSection />
           <PlacementShowcase />

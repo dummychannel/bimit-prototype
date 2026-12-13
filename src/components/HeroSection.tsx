@@ -244,7 +244,7 @@ export default function HeroSection({
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-sky-300 font-bold">
-                    Live 3D Academic Showcase
+                    2026–28 Academic Session
                   </p>
                   <h2 className="text-lg font-bold text-white mt-0.5">
                     BIMIT Admissions Snapshot
