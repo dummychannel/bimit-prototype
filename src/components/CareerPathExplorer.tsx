@@ -17,7 +17,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { PROGRAM_TRACKS, type ProgramTrack } from "@/data/bimitData";
-import { ScrollReveal } from "./ScrollReveal";
+import { RevealText, ScrollReveal } from "./ScrollReveal";
 
 interface CareerPathExplorerProps {
   onOpenEnquiry: (preselectedProgram?: string) => void;
@@ -67,9 +67,7 @@ export default function CareerPathExplorer({
               <Sparkles className="w-3.5 h-3.5" />
               Academics & MBA Specializations
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Explore BIMIT Programs & Career Tracks
-            </h2>
+            <RevealText text="Explore BIMIT Programs & Career Tracks" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" />
             <p className="text-slate-600 mt-2.5 text-sm sm:text-base">
               AICTE Approved & BPUT Affiliated specializations tailored for modern management,
               financial leadership, and enterprise IT careers.

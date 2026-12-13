@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Quote, Sparkles } from "lucide-react";
 import { BIMIT_PILLARS } from "@/data/bimitData";
-import { ScrollReveal } from "./ScrollReveal";
+import { Parallax, RevealText, ScrollReveal } from "./ScrollReveal";
 
 export default function PhilosophyPillars() {
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -19,15 +19,14 @@ export default function PhilosophyPillars() {
             <Sparkles className="w-3.5 h-3.5" />
             Director&apos;s Foreword & Founding Philosophy
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Education for Life — Building Character with Competence
-          </h2>
+          <RevealText text="Education for Life — Building Character with Competence" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" />
         </div>
         </ScrollReveal>
 
         <div className="grid lg:grid-cols-12 gap-8 items-center">
           {/* Left: Structured Head, Heart & Hand Crest */}
-          <ScrollReveal className="lg:col-span-5">
+          <Parallax distance={70} minWidth={1024} className="lg:col-span-5">
+          <ScrollReveal>
             <div className="rounded-2xl bg-gradient-to-br from-blue-50/80 via-white to-sky-50 border border-blue-200/80 p-5 sm:p-7 shadow-xs">
               <div className="text-xs font-extrabold uppercase tracking-widest text-blue-700 mb-4">
                 Holistic BIMIT Pedagogy
@@ -76,9 +75,11 @@ export default function PhilosophyPillars() {
               </div>
             </div>
           </ScrollReveal>
+          </Parallax>
 
           {/* Right: Editorial Quote & Welcome */}
-          <ScrollReveal delay={0.1} className="lg:col-span-7 space-y-6">
+          <Parallax distance={-40} minWidth={1024} className="lg:col-span-7">
+          <ScrollReveal delay={0.1} className="space-y-6">
             <div className="rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#0f295c] text-white p-7 sm:p-8 shadow-lg relative overflow-hidden">
               <Quote className="w-10 h-10 text-sky-300/25 absolute top-5 right-6" />
               <p className="text-xs font-bold uppercase tracking-widest text-sky-300 mb-3">
@@ -107,6 +108,7 @@ export default function PhilosophyPillars() {
               </p>
             </div>
           </ScrollReveal>
+          </Parallax>
         </div>
       </div>
 

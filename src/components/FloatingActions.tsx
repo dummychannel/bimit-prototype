@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp, MessageSquareText } from "lucide-react";
+import { useLenis } from "lenis/react";
+import { AnimatePresence, motion } from "framer-motion";
+import { smoothEase } from "./SmoothScroll";
 
 interface FloatingActionsProps {
   onOpenEnquiry: (preselectedProgram?: string) => void;
@@ -9,6 +12,7 @@ interface FloatingActionsProps {
 
 export default function FloatingActions({ onOpenEnquiry }: FloatingActionsProps) {
   const [showTop, setShowTop] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
@@ -18,16 +22,26 @@ export default function FloatingActions({ onOpenEnquiry }: FloatingActionsProps)
 
   return (
     <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2">
-      {showTop && (
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label="Scroll to top"
-          className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shadow-md flex items-center justify-center transition-all cursor-pointer"
-        >
-          <ArrowUp className="w-4 h-4" />
-        </button>
-      )}
+      <AnimatePresence>
+        {showTop && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.6, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.6, y: 10 }}
+            transition={{ type: "spring", stiffness: 420, damping: 26 }}
+            type="button"
+            onClick={() =>
+              lenis
+                ? lenis.scrollTo(0, { duration: 1.6, easing: smoothEase })
+                : window.scrollTo({ top: 0, behavior: "smooth" })
+            }
+            aria-label="Scroll to top"
+            className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shadow-md flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
       <button
         type="button"

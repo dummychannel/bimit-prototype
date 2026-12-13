@@ -9,6 +9,7 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "@fontsource/playfair-display/600.css";
 import "@fontsource/playfair-display/700.css";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "BIMIT | Bhubaneswar Institute of Management and Information Technology",
@@ -30,9 +31,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body className="antialiased bg-slate-50 text-slate-900 selection:bg-amber-400/30 selection:text-slate-950">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

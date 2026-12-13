@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowRight,
   Sparkles,
@@ -42,8 +49,24 @@ export default function HeroSection({
 
   const currentStep = HERO_STEPS[activeStep];
 
+  // Scroll-linked parallax as the hero leaves the viewport
+  const heroRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const contentY = useTransform(progress, [0, 1], [0, 160]);
+  const contentOpacity = useTransform(progress, [0, 0.75], [1, 0]);
+  const contentScale = useTransform(progress, [0, 1], [1, 0.94]);
+  const cardY = useTransform(progress, [0, 1], [0, 90]);
+  const canvasY = useTransform(progress, [0, 1], [0, 260]);
+  const canvasScale = useTransform(progress, [0, 1], [1, 1.12]);
+
   return (
     <section
+      ref={heroRef}
       id="hero"
       className="relative overflow-hidden bg-gradient-to-br from-[#071229] via-[#0e2148] to-[#172554] text-white"
     >
@@ -54,9 +77,18 @@ export default function HeroSection({
       />
 
       {/* Full-Bleed Three.js 3D WebGL Animation */}
-      <HeroCanvas activeStepIndex={activeStep} />
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 will-change-transform"
+        style={reduce ? undefined : { y: canvasY, scale: canvasScale }}
+      >
+        <HeroCanvas activeStepIndex={activeStep} />
+      </motion.div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-14 lg:pt-16 lg:pb-20">
+      <motion.div
+        style={reduce ? undefined : { y: contentY, opacity: contentOpacity, scale: contentScale }}
+        className="relative z-10 origin-top max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-14 lg:pt-16 lg:pb-20"
+      >
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Institute Identity & Main Call to Action */}
           <div className="lg:col-span-7 space-y-6">
@@ -202,7 +234,7 @@ export default function HeroSection({
           </div>
 
           {/* Right Column: Frosted Sapphire Glass Snapshot Card */}
-          <div className="lg:col-span-5">
+          <motion.div className="lg:col-span-5" style={reduce ? undefined : { y: cardY }}>
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -286,9 +318,9 @@ export default function HeroSection({
                 </div>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Smooth Continuous Announcements Ticker */}
       <div className="relative z-10 bg-slate-950/80 border-t border-white/10 backdrop-blur-md">

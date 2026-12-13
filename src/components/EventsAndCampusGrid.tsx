@@ -12,7 +12,7 @@ import {
   Compass,
 } from "lucide-react";
 import { CAMPUS_GALLERY, NEWS_EVENTS } from "@/data/bimitData";
-import { ScrollReveal } from "./ScrollReveal";
+import { RevealText, ScrollReveal } from "./ScrollReveal";
 
 interface EventsAndCampusGridProps {
   onOpenTour: () => void;
@@ -50,9 +50,7 @@ export default function EventsAndCampusGrid({
               <p className="text-xs font-bold uppercase tracking-widest text-blue-700">
                 Campus Happenings
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
-                Latest News, Workshops & Notices
-              </h2>
+              <RevealText text="Latest News, Workshops & Notices" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1" />
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -132,9 +130,7 @@ export default function EventsAndCampusGrid({
               <p className="text-xs font-bold uppercase tracking-widest text-amber-700">
                 Mancheswar Campus Infrastructure
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
-                How You Learn @ BIMIT
-              </h2>
+              <RevealText text="How You Learn @ BIMIT" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1" />
               <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
                 Designed for focused study, hands-on IT mastery, and residential comfort in
                 Bhubaneswar.

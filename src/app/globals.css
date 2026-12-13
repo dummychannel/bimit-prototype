@@ -8,7 +8,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Lenis drives smooth scrolling; native smooth-scroll would fight it */
+  scroll-behavior: auto;
   overflow-x: clip;
 }
 
@@ -49,5 +50,14 @@ h1, h2, h3, h4, .font-display {
 @media (prefers-reduced-motion: reduce) {
   .animate-ticker {
     animation: none;
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

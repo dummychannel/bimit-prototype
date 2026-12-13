@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLenis } from "lenis/react";
 import { MotionConfig } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -14,12 +15,31 @@ import Footer from "@/components/Footer";
 import EnquiryModal from "@/components/EnquiryModal";
 import CampusTourModal from "@/components/CampusTourModal";
 import FloatingActions from "@/components/FloatingActions";
-import { ScrollProgressBar } from "@/components/ScrollReveal";
+import { ScrollProgressBar, VelocityMarquee } from "@/components/ScrollReveal";
+
+const MARQUEE_VALUES = [
+  "Head",
+  "Heart",
+  "Hand",
+  "Est. 1995",
+  "AICTE Approved",
+  "BPUT Affiliated",
+  "Education for Life",
+  "OJEE Code: BIM",
+];
 
 export default function HomePage() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [preselectedProgram, setPreselectedProgram] = useState<string | undefined>();
   const [tourOpen, setTourOpen] = useState(false);
+  const lenis = useLenis();
+
+  // Freeze the smooth-scrolled page behind any open modal
+  useEffect(() => {
+    if (!lenis) return;
+    if (enquiryOpen || tourOpen) lenis.stop();
+    else lenis.start();
+  }, [lenis, enquiryOpen, tourOpen]);
 
   const handleOpenEnquiry = (program?: string) => {
     setPreselectedProgram(program);
@@ -43,6 +63,20 @@ export default function HomePage() {
           />
           <WorldTabsStats />
           <CareerPathExplorer onOpenEnquiry={handleOpenEnquiry} />
+          <section
+            aria-label="BIMIT values"
+            className="relative bg-[#071229] py-6 sm:py-8 border-y border-white/10"
+          >
+            <VelocityMarquee
+              items={MARQUEE_VALUES}
+              className="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-5xl lg:text-6xl text-white/90"
+            />
+            <VelocityMarquee
+              items={[...MARQUEE_VALUES].reverse()}
+              baseVelocity={1.6}
+              className="mt-2 sm:mt-3 font-editorial italic text-xl sm:text-3xl text-sky-200/45"
+            />
+          </section>
           <WhyBimitSection />
           <PlacementShowcase />
           <PhilosophyPillars />

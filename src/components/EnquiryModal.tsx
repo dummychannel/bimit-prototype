@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { X, CheckCircle2, GraduationCap, PhoneCall } from "lucide-react";
 import { INSTITUTE_INFO, PROGRAM_TRACKS } from "@/data/bimitData";
 
@@ -57,12 +58,16 @@ export default function EnquiryModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="enquiry-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-[modal-fade_0.25s_ease-out]"
       onClick={resetAndClose}
     >
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden"
+        className="w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-2xl border border-slate-200"
       >
         <div className="bg-gradient-to-r from-[#1e3a8a] to-[#0284c7] px-6 py-5 text-white flex items-start justify-between gap-4">
           <div>
@@ -202,7 +207,7 @@ export default function EnquiryModal({
             </form>
           )}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

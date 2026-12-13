@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
   GraduationCap,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { INSTITUTE_INFO } from "@/data/bimitData";
 
 interface NavbarProps {
@@ -28,6 +29,35 @@ const NAV_LINKS = [
 export default function Navbar({ onOpenEnquiry, onOpenTour }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
+
+  // Track which section sits in the middle band of the viewport
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) => document.querySelector<HTMLElement>(l.href)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    if (sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((el) => observer.observe(el));
+    const hero = document.getElementById("hero");
+    const heroObserver = hero
+      ? new IntersectionObserver(([e]) => e.isIntersecting && setActiveHref(null), {
+          rootMargin: "-45% 0px -50% 0px",
+        })
+      : null;
+    if (hero) heroObserver?.observe(hero);
+    return () => {
+      observer.disconnect();
+      heroObserver?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -109,15 +139,29 @@ export default function Navbar({ onOpenEnquiry, onOpenTour }: NavbarProps) {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-blue-700 hover:bg-blue-50/70 transition-colors whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const active = activeHref === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={active ? "location" : undefined}
+                  className={`relative px-3 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
+                    active ? "text-blue-700" : "text-slate-700 hover:text-blue-700 hover:bg-blue-50/70"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="navActivePill"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-lg bg-blue-50 ring-1 ring-blue-200/80"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative">{item.label}</span>
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop Actions */}

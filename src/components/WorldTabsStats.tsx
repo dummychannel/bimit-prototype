@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { BENCHMARK_STATS, WORLD_TABS } from "@/data/bimitData";
-import { ScrollReveal } from "./ScrollReveal";
+import { RevealText, ScrollReveal } from "./ScrollReveal";
 
 function AnimatedCounter({
   value,
@@ -59,9 +59,7 @@ export default function WorldTabsStats() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
               The BIMIT Educational Model
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-              Built Around Head, Hand & Heart
-            </h2>
+            <RevealText text="Built Around Head, Hand & Heart" className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" />
           </div>
 
           <div className="grid grid-cols-1 sm:flex sm:flex-wrap justify-center gap-2.5 sm:gap-3 mb-8">

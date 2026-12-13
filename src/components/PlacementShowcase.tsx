@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Briefcase, Building, CheckCircle2, TrendingUp } from "lucide-react";
 import { RECRUITERS } from "@/data/bimitData";
-import { ScrollReveal } from "./ScrollReveal";
+import { RevealText, ScrollReveal } from "./ScrollReveal";
 
 const SECTORS = ["All", "BFSI", "IT & Tech", "FMCG & Telecom"] as const;
 
@@ -27,9 +28,7 @@ export default function PlacementShowcase() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
               Corporate Relations & Placement Cell
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
-              Placement Highlights & Top Recruiters
-            </h2>
+            <RevealText text="Placement Highlights & Top Recruiters" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1" />
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -120,22 +119,29 @@ export default function PlacementShowcase() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-                {filtered.map((recruiter) => (
-                  <div
-                    key={recruiter.name}
-                    className="group rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all p-4 flex flex-col items-center justify-center text-center min-h-[104px]"
-                  >
-                    <div
-                      className="text-base sm:text-lg font-extrabold tracking-tight transition-transform group-hover:scale-105"
-                      style={{ color: recruiter.accent }}
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {filtered.map((recruiter, i) => (
+                    <motion.div
+                      layout
+                      key={recruiter.name}
+                      initial={{ opacity: 0, scale: 0.85, y: 12 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.85 }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: i * 0.025 }}
+                      className="group rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-blue-300 hover:shadow-md transition-[background-color,border-color,box-shadow] p-4 flex flex-col items-center justify-center text-center min-h-[104px]"
                     >
-                      {recruiter.name}
-                    </div>
-                    <div className="text-[10px] font-semibold text-slate-500 mt-1.5">
-                      {recruiter.tagline}
-                    </div>
-                  </div>
-                ))}
+                      <div
+                        className="text-base sm:text-lg font-extrabold tracking-tight transition-transform group-hover:scale-105"
+                        style={{ color: recruiter.accent }}
+                      >
+                        {recruiter.name}
+                      </div>
+                      <div className="text-[10px] font-semibold text-slate-500 mt-1.5">
+                        {recruiter.tagline}
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
               </div>
             </div>
 

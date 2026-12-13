@@ -2,7 +2,7 @@
 
 import { ArrowRight, Building2, Compass, HeartHandshake } from "lucide-react";
 import { WHY_BIMIT_CARDS } from "@/data/bimitData";
-import { ScrollReveal } from "./ScrollReveal";
+import { Parallax, RevealText, ScrollReveal } from "./ScrollReveal";
 
 const CARD_ICONS = [Building2, Compass, HeartHandshake];
 const CARD_GRADIENTS = [
@@ -20,9 +20,7 @@ export default function WhyBimitSection() {
             <p className="text-xs font-bold uppercase tracking-widest text-amber-300 mb-2">
               Institutional Advantage
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Why Choose BIMIT?
-            </h2>
+            <RevealText text="Why Choose BIMIT?" className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" />
             <p className="text-sky-100/80 mt-2.5 text-sm sm:text-base">
               Authentic academic substance, disciplined mentorship, and corporate readiness—clear,
               transparent, and student-first.
@@ -34,7 +32,8 @@ export default function WhyBimitSection() {
           {WHY_BIMIT_CARDS.map((card, idx) => {
             const Icon = CARD_ICONS[idx];
             return (
-              <ScrollReveal key={card.title} delay={idx * 0.08}>
+              <Parallax key={card.title} distance={idx === 1 ? 110 : 40} minWidth={768} className="h-full">
+              <ScrollReveal delay={idx * 0.08} className="h-full">
                 <div
                   className={`h-full group relative overflow-hidden rounded-2xl bg-gradient-to-br ${CARD_GRADIENTS[idx]} border border-white/15 p-6 sm:p-7 shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1`}
                 >
@@ -77,6 +76,7 @@ export default function WhyBimitSection() {
                   </div>
                 </div>
               </ScrollReveal>
+              </Parallax>
             );
           })}
         </div>
