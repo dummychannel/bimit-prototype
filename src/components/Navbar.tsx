@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   Phone,
   Menu,
   X,
   Compass,
   ArrowUpRight,
-  GraduationCap,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { INSTITUTE_INFO } from "@/data/bimitData";
@@ -113,15 +113,20 @@ export default function Navbar({ onOpenEnquiry, onOpenTour }: NavbarProps) {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
-          {/* Clean Brand Lockup (No truncation on desktop or mobile) */}
+          {/* Clean Brand Lockup with Official BIMIT Crest */}
           <a
             href="#hero"
-            className="flex items-center gap-3 shrink-0 group"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0 group"
             aria-label="BIMIT Home"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-sky-500 flex items-center justify-center shadow-sm">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
+            <Image
+              src="/bimit-logo.png"
+              alt="BIMIT Official Emblem"
+              width={139}
+              height={100}
+              priority
+              className="h-10 sm:h-12 w-auto object-contain rounded-md"
+            />
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors">

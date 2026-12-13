@@ -1,11 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import {
   MapPin,
   Phone,
   Mail,
   ChevronRight,
-  GraduationCap,
   ShieldCheck,
 } from "lucide-react";
 import { FOOTER_COLUMNS, INSTITUTE_INFO } from "@/data/bimitData";
@@ -25,9 +25,15 @@ export default function Footer({ onOpenEnquiry, onOpenTour }: FooterProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
           {/* Brand Summary */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center text-white shadow">
-                <GraduationCap className="w-6 h-6" />
+            <div className="flex items-center gap-3.5">
+              <div className="rounded-xl bg-white p-1.5 shadow-sm shrink-0">
+                <Image
+                  src="/bimit-logo.png"
+                  alt="BIMIT Official Emblem"
+                  width={139}
+                  height={100}
+                  className="h-11 w-auto object-contain"
+                />
               </div>
               <div>
                 <div className="font-display font-extrabold text-xl text-white">
