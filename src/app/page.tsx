@@ -65,16 +65,12 @@ export default function HomePage() {
           <CareerPathExplorer onOpenEnquiry={handleOpenEnquiry} />
           <section
             aria-label="BIMIT values"
-            className="relative bg-[#071229] py-6 sm:py-8 border-y border-white/10"
+            className="relative bg-gradient-to-r from-[#132f6b] via-[#1d4ed8] to-[#132f6b] py-3.5 sm:py-4 border-y border-blue-800/70"
           >
             <VelocityMarquee
               items={MARQUEE_VALUES}
-              className="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-5xl lg:text-6xl text-white/90"
-            />
-            <VelocityMarquee
-              items={[...MARQUEE_VALUES].reverse()}
-              baseVelocity={1.6}
-              className="mt-2 sm:mt-3 font-editorial italic text-xl sm:text-3xl text-sky-200/45"
+              baseVelocity={-1.8}
+              className="font-display font-bold uppercase tracking-[0.14em] text-xs sm:text-sm lg:text-base text-sky-50"
             />
           </section>
           <WhyBimitSection />

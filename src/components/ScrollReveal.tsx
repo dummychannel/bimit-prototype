@@ -91,7 +91,9 @@ export function RevealText({ text, className = "", as = "h2", delay = 0 }: Revea
         <span
           key={`${word}-${i}`}
           aria-hidden="true"
-          className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]"
+          className={`inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em] ${
+            i < words.length - 1 ? "mr-[0.26em]" : ""
+          }`}
         >
           <motion.span
             className="inline-block will-change-transform"
@@ -103,7 +105,6 @@ export function RevealText({ text, className = "", as = "h2", delay = 0 }: Revea
           >
             {word}
           </motion.span>
-          {i < words.length - 1 && " "}
         </span>
       ))}
     </Tag>
@@ -193,9 +194,9 @@ export function VelocityMarquee({
   const row = (
     <>
       {items.map((item, i) => (
-        <span key={i} className="inline-flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10">
+        <span key={i} className="inline-flex items-center gap-5 sm:gap-8 pr-5 sm:pr-8">
           <span>{item}</span>
-          <span aria-hidden="true" className="w-2.5 h-2.5 sm:w-3 sm:h-3 rotate-45 bg-amber-400 shrink-0" />
+          <span aria-hidden="true" className="w-1.5 h-1.5 sm:w-2 sm:h-2 rotate-45 bg-amber-400 shrink-0" />
         </span>
       ))}
     </>
