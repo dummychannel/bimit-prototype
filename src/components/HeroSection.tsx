@@ -18,8 +18,13 @@ import {
   CheckCircle2,
   Megaphone,
 } from "lucide-react";
-import HeroCanvas from "./HeroCanvas";
+import dynamic from "next/dynamic";
 import { ANNOUNCEMENTS, HERO_STEPS, INSTITUTE_INFO } from "@/data/bimitData";
+
+const HeroCanvas = dynamic(() => import("./HeroCanvas"), {
+  ssr: false,
+  loading: () => null,
+});
 
 interface HeroSectionProps {
   onOpenEnquiry: (preselectedProgram?: string) => void;

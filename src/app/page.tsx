@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { useLenis } from "lenis/react";
 import { MotionConfig } from "framer-motion";
 import { Award, Building2, CheckCircle2, ShieldCheck } from "lucide-react";
@@ -16,10 +17,15 @@ import PhilosophyPillars from "@/components/PhilosophyPillars";
 import EventsAndCampusGrid from "@/components/EventsAndCampusGrid";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
-import EnquiryModal from "@/components/EnquiryModal";
-import CampusTourModal from "@/components/CampusTourModal";
 import FloatingActions from "@/components/FloatingActions";
 import { ScrollProgressBar, ScrollReveal } from "@/components/ScrollReveal";
+
+const EnquiryModal = dynamic(() => import("@/components/EnquiryModal"), {
+  ssr: false,
+});
+const CampusTourModal = dynamic(() => import("@/components/CampusTourModal"), {
+  ssr: false,
+});
 
 const TRUST_STRIP = [
   { label: "AICTE Approved", sub: "All India Council for Technical Education", Icon: ShieldCheck },
@@ -109,17 +115,21 @@ export default function HomePage() {
 
         <FloatingActions onOpenEnquiry={handleOpenEnquiry} />
 
-        <EnquiryModal
-          isOpen={enquiryOpen}
-          onClose={() => setEnquiryOpen(false)}
-          initialProgram={preselectedProgram}
-        />
+        {enquiryOpen && (
+          <EnquiryModal
+            isOpen={enquiryOpen}
+            onClose={() => setEnquiryOpen(false)}
+            initialProgram={preselectedProgram}
+          />
+        )}
 
-        <CampusTourModal
-          isOpen={tourOpen}
-          onClose={() => setTourOpen(false)}
-          onOpenEnquiry={handleOpenEnquiry}
-        />
+        {tourOpen && (
+          <CampusTourModal
+            isOpen={tourOpen}
+            onClose={() => setTourOpen(false)}
+            onOpenEnquiry={handleOpenEnquiry}
+          />
+        )}
       </div>
     </MotionConfig>
   );

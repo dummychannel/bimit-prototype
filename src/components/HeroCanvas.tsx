@@ -36,7 +36,7 @@ export default function HeroCanvas({ activeStepIndex }: HeroCanvasProps) {
 
     const width = container.clientWidth || 1200;
     const height = container.clientHeight || 680;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -45,9 +45,9 @@ export default function HeroCanvas({ activeStepIndex }: HeroCanvasProps) {
     const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
     camera.position.set(0, 0.6, 11);
 
-    // 1. Full-Bleed Flowing Sky-Blue & Teal Particle Ribbon Wave
-    const cols = 78;
-    const rows = 26;
+    // 1. Full-Bleed Flowing Sky-Blue & Gold Particle Ribbon Wave
+    const cols = 52;
+    const rows = 20;
     const totalParticles = cols * rows;
     const positions = new Float32Array(totalParticles * 3);
     const colors = new Float32Array(totalParticles * 3);
@@ -194,9 +194,15 @@ export default function HeroCanvas({ activeStepIndex }: HeroCanvasProps) {
 
     const stepColors = [0x38bdf8, 0xfbbf24, 0x93c5fd];
     let animId = 0;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
     const renderFrame = () => {
+      if (!isVisible || document.hidden) {
+        animId = 0;
+        return;
+      }
+
       const elapsed = prefersReducedMotion ? 0 : clock.getElapsedTime();
 
       pointer.x += (pointer.targetX - pointer.x) * 0.04;
@@ -231,15 +237,40 @@ export default function HeroCanvas({ activeStepIndex }: HeroCanvasProps) {
 
       renderer.render(scene, camera);
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && isVisible && !document.hidden) {
+        animId = requestAnimationFrame(renderFrame);
+      } else {
+        animId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!animId && !prefersReducedMotion && isVisible && !document.hidden) {
+        clock.getDelta();
         animId = requestAnimationFrame(renderFrame);
       }
     };
+
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     renderFrame();
 
     return () => {
       if (animId) cancelAnimationFrame(animId);
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       waveGeo.dispose();
