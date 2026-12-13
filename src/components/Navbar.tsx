@@ -20,9 +20,9 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "MBA Tracks", href: "#programs" },
+  { label: "Curriculum", href: "#curriculum" },
   { label: "Placements", href: "#placements" },
-  { label: "Philosophy", href: "#philosophy" },
-  { label: "News", href: "#news" },
+  { label: "Admissions", href: "#admissions" },
   { label: "Campus", href: "#campus" },
 ];
 

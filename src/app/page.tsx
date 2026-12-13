@@ -8,9 +8,12 @@ import HeroSection from "@/components/HeroSection";
 import WorldTabsStats from "@/components/WorldTabsStats";
 import CareerPathExplorer from "@/components/CareerPathExplorer";
 import WhyBimitSection from "@/components/WhyBimitSection";
+import CurriculumRoadmap from "@/components/CurriculumRoadmap";
 import PlacementShowcase from "@/components/PlacementShowcase";
+import MentorshipAndAdmissions from "@/components/MentorshipAndAdmissions";
 import PhilosophyPillars from "@/components/PhilosophyPillars";
 import EventsAndCampusGrid from "@/components/EventsAndCampusGrid";
+import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
 import EnquiryModal from "@/components/EnquiryModal";
 import CampusTourModal from "@/components/CampusTourModal";
@@ -63,6 +66,7 @@ export default function HomePage() {
           />
           <WorldTabsStats />
           <CareerPathExplorer onOpenEnquiry={handleOpenEnquiry} />
+          <CurriculumRoadmap onOpenEnquiry={handleOpenEnquiry} />
           <section
             aria-label="BIMIT values"
             className="relative bg-gradient-to-r from-[#132f6b] via-[#1d4ed8] to-[#132f6b] py-3.5 sm:py-4 border-y border-blue-800/70"
@@ -75,11 +79,13 @@ export default function HomePage() {
           </section>
           <WhyBimitSection />
           <PlacementShowcase />
+          <MentorshipAndAdmissions onOpenEnquiry={handleOpenEnquiry} />
           <PhilosophyPillars />
           <EventsAndCampusGrid
             onOpenTour={() => setTourOpen(true)}
             onOpenEnquiry={handleOpenEnquiry}
           />
+          <FaqSection onOpenEnquiry={handleOpenEnquiry} />
         </main>
 
         <Footer

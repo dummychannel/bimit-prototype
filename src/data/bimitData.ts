@@ -523,12 +523,196 @@ export const FOOTER_COLUMNS = [
   {
     title: "Admissions & Campus",
     links: [
-      { label: "OJEE Counseling (Code: BIM)", href: "#programs" },
+      { label: "OJEE Counseling (Code: BIM)", href: "#admissions" },
       { label: "Placement Cell & Recruiters", href: "#placements" },
       { label: "IT & Computer Labs", href: "#campus" },
       { label: "Hostels & City Transport", href: "#campus" },
-      { label: "Scholarships & Education Loan", href: "#programs" },
+      { label: "Scholarships & Education Loan", href: "#admissions" },
       { label: "Latest News & Workshops", href: "#news" },
     ],
+  },
+];
+
+export interface SemesterStage {
+  id: string;
+  semester: string;
+  title: string;
+  theme: string;
+  summary: string;
+  coreSubjects: string[];
+  practicalOutputs: string[];
+  milestone: string;
+}
+
+export const SEMESTER_ROADMAP: SemesterStage[] = [
+  {
+    id: "sem-1",
+    semester: "Semester 01",
+    title: "Management & Quantitative Foundation",
+    theme: "Build Business Literacy",
+    summary:
+      "Establish core fluency in managerial economics, financial accounting, organizational behavior, quantitative methods, and IT fundamentals.",
+    coreSubjects: [
+      "Management Principles & Organizational Behavior",
+      "Managerial Economics & Quantitative Methods",
+      "Financial Accounting for Managers",
+      "IT & Computer Systems Lab Foundations",
+    ],
+    practicalOutputs: [
+      "Spreadsheet Modeling & Business Statistics Lab",
+      "Case Study Presentations & Executive Communication",
+      "Head, Heart & Hand Induction Immersion",
+    ],
+    milestone: "Analytical & Case-Method Readiness",
+  },
+  {
+    id: "sem-2",
+    semester: "Semester 02",
+    title: "Functional Core & Applied Analytics",
+    theme: "Master Core Functions",
+    summary:
+      "Transition into corporate finance, marketing strategy, human resource systems, operations management, and business research methodology.",
+    coreSubjects: [
+      "Corporate Finance & Financial Management",
+      "Marketing Management & Consumer Insights",
+      "Human Resource Management & Operations",
+      "Business Research & MIS Analytics",
+    ],
+    practicalOutputs: [
+      "Live Market Survey & Research Design Project",
+      "Pre-Placement Aptitude & GD Simulation Drills",
+      "Summer Internship Preparation Bootcamps",
+    ],
+    milestone: "Summer Internship Placement Readiness",
+  },
+  {
+    id: "sem-3",
+    semester: "Semester 03",
+    title: "Summer Internship & Specialization Depth",
+    theme: "Industry Immersion",
+    summary:
+      "Execute a real corporate Summer Internship Project (SIP) followed by deep specialization electives across Finance, Marketing, HR, or Systems.",
+    coreSubjects: [
+      "Major & Minor Electives (Finance / Mktg / HR / IT)",
+      "Strategic Management & Corporate Governance",
+      "Enterprise Systems, FinTech & Digital Strategy",
+      "Summer Internship Viva & Industry Report",
+    ],
+    practicalOutputs: [
+      "6–8 Week Corporate Summer Internship Project",
+      "Sector-Specific Portfolio & Resume Architecture",
+      "Mock Panel Interviews with Alumni & Industry Mentors",
+    ],
+    milestone: "Corporate Portfolio & Placement Drives",
+  },
+  {
+    id: "sem-4",
+    semester: "Semester 04",
+    title: "Capstone Strategy, Ethics & Final Placement",
+    theme: "Lead With Integrity",
+    summary:
+      "Synthesize cross-functional decision making through a final dissertation, business ethics seminar, and campus recruitment drives.",
+    coreSubjects: [
+      "Business Ethics, Values & Corporate Sustainability",
+      "Advanced Specialization Electives & Entrepreneurship",
+      "Final MBA Dissertation & Viva Voce",
+      "Executive Finishing & Placement Acceleration",
+    ],
+    practicalOutputs: [
+      "Comprehensive Industry Capstone Dissertation",
+      "Final BFSI / IT / FMCG Campus Recruitment Interviews",
+      "Alumni Network Onboarding & Career Launch",
+    ],
+    milestone: "BPUT MBA Degree & Corporate Launch",
+  },
+];
+
+export const MENTORSHIP_PILLARS = [
+  {
+    role: "Core Academic Faculty",
+    tag: "BPUT Scholars",
+    highlight: "Structured Theory & Case Rigor",
+    description:
+      "Experienced management and IT faculty mentoring students through BPUT coursework, quantitative research, and personalized academic guidance.",
+    points: [
+      "Dedicated faculty advisors per cohort",
+      "Interactive seminar & case-study pedagogy",
+    ],
+  },
+  {
+    role: "Industry & Alumni Mentors",
+    tag: "Corporate Practitioners",
+    highlight: "BFSI, IT & Enterprise Insights",
+    description:
+      "Working managers and BIMIT alumni from banking, IT consulting, and FMCG guide students on real workplace expectations and career pivots.",
+    points: [
+      "Live domain workshops & guest talks",
+      "Summer internship project feedback",
+    ],
+  },
+  {
+    role: "Placement & Soft-Skills Coaches",
+    tag: "Career Acceleration",
+    highlight: "1:1 Interview & GD Readiness",
+    description:
+      "Dedicated Placement Cell mentors running mock panel interviews, aptitude drills, resume reviews, and executive communication polishing.",
+    points: [
+      "Multi-round mock GD/PI evaluations",
+      "Continuous aptitude & communication labs",
+    ],
+  },
+];
+
+export const ADMISSION_STEPS = [
+  {
+    step: "01",
+    title: "Entrance Score",
+    subtitle: "OJEE / MAT / CAT / XAT",
+    detail:
+      "Qualify via Odisha Joint Entrance Examination (OJEE) or national management aptitude tests with a recognized Bachelor's degree (min. 50% aggregate, 45% for reserved categories).",
+  },
+  {
+    step: "02",
+    title: "OJEE Choice Locking",
+    subtitle: "Select JEE Code: BIM",
+    detail:
+      "Choose BIMIT Bhubaneswar (OJEE Code: BIM) during state counseling or connect directly with our Mancheswar Admissions Desk for guidance.",
+  },
+  {
+    step: "03",
+    title: "Counseling & Verification",
+    subtitle: "Documents & Loan Support",
+    detail:
+      "Complete academic document verification, explore hostel/shuttle options, and receive assistance for scholarships and education loans.",
+  },
+  {
+    step: "04",
+    title: "Induction & Onboarding",
+    subtitle: "Start Your 2-Yr MBA",
+    detail:
+      "Join the Orientation & Foundation Bridge program covering accounting basics, IT lab access, and BIMIT's Head, Heart & Hand ethos.",
+  },
+];
+
+export const FAQ_ITEMS = [
+  {
+    q: "What is BIMIT's OJEE Choice Code and affiliation?",
+    a: "BIMIT's OJEE choice code is BIM. The 2-year full-time MBA program is approved by AICTE (New Delhi) and affiliated to Biju Patnaik University of Technology (BPUT), Odisha.",
+  },
+  {
+    q: "Which MBA specializations are offered at BIMIT?",
+    a: "Students can specialize across Finance & Banking, Marketing Management, Human Resource Management (HR), and Systems & Information Technology, supported by practical computer and analytics labs.",
+  },
+  {
+    q: "How does BIMIT support placements and corporate internships?",
+    a: "The dedicated Placement Cell conducts continuous aptitude drills, mock Group Discussions & Personal Interviews, resume mentoring, summer internship guidance, and campus drives across BFSI, IT, Telecom, and FMCG recruiters.",
+  },
+  {
+    q: "Are hostel and city transport facilities available?",
+    a: "Yes. BIMIT provides separate boys' and girls' hostel accommodations (AC and Non-AC options with dining) as well as shuttle bus transport connecting major Bhubaneswar city nodes, railway stations, and the campus.",
+  },
+  {
+    q: "Where is the BIMIT campus located and how can I contact admissions?",
+    a: "The campus is located at Prasnagarbha, Plot No. S-3/68, 69 & 83, Sector-A, Zone-B, Mancheswar Industrial Estate, Bhubaneswar – 751010, Odisha. You can call the Admissions Helpline at 0674-2582001.",
   },
 ];
