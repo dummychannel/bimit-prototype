@@ -161,7 +161,7 @@ export default function EventsAndCampusGrid({
                 <div
                   key={item.id}
                   onClick={onOpenTour}
-                  className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${item.accent} text-white p-5 sm:p-6 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-xl transition-all ${item.span}`}
+                  className={`group relative overflow-hidden rounded-2xl bg-[#0f295c] bg-gradient-to-br ${item.accent} text-white p-5 sm:p-6 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-xl transition-all ${item.span}`}
                 >
                   <div
                     aria-hidden="true"
